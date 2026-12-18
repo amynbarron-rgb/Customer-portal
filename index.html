@@ -12,7 +12,7 @@
     --card: #131c26;
     --card2: #1a2634;
     --border: #273649;
-    --accent: #f59e0b;
+   --accent: #38bdf8;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -95,10 +95,10 @@
     object-fit: cover;
     border-radius: 8px;
     border: 1px solid var(--border);
-  }
+ }
   .btn-submit {
     width: 100%;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
     color: #0b1117;
     border: none;
     border-radius: 12px;
@@ -108,8 +108,9 @@
     letter-spacing: 0.4px;
     cursor: pointer;
     margin-top: 12px;
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
   }
+
   #proposalSection { display: none; }
   .proposal-paper {
     background: #ffffff;
@@ -199,7 +200,7 @@
 
 <header>
   <div class="hdr-left">
-    <img class="hdr-logo" src="https://wsimg.com" alt="FJ Tile & Stone">
+    <img class="hdr-logo" src="https://res.cloudinary.com/qpmob9tq/image/upload/v1797618451/IMG_6920.jpg" alt="FJ Tile & Stone">
     <div class="brand">FJ TILE <span>&amp; STONE</span></div>
   </div>
   <div class="hdr-sub">San Jose, CA</div>
@@ -212,23 +213,29 @@
       <p>Tell us about your project below to view an itemized quote right away.</p>
     </div>
 
-    <div class="card" style="margin-top:12px;">
+       <div class="card" style="margin-top:12px;">
       <div class="sec-title"><span>1. Project Details</span></div>
       <div class="grid-2">
         <div>
           <label>Project Type</label>
-          <select id="trade">
+          <select id="trade" onchange="toggleCustomArea()">
             <option value="shower">Custom Walk-In Shower</option>
             <option value="floor">Porcelain / Stone Flooring</option>
             <option value="backsplash">Kitchen Backsplash</option>
             <option value="heated">Heated Floor + Tile Installation</option>
             <option value="patio">Exterior Patio / Fireplace Stone</option>
+            <option value="custom">Custom / Other Tile or Stone Project</option>
           </select>
         </div>
         <div>
           <label>Approximate Size (Sq Ft)</label>
           <input id="sizeInput" type="number" min="1" placeholder="e.g. 120">
         </div>
+      </div>
+
+      <div id="customAreaWrap" style="display:none;margin-top:10px;">
+        <label>Which Area / Room Is This For? *</label>
+        <input id="customAreaInput" type="text" placeholder="e.g. Fireplace Surround, Laundry Room Floor, Pool Waterline, Stair Risers">
       </div>
 
       <div style="margin-top:10px;">
@@ -298,7 +305,7 @@
       </div>
       <div id="outScopeList"></div>
 
-      <div id="outNotesBox" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#78350f;">
+     <div id="outNotesBox" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#0c4a6e;">
         <strong>Your Project Notes:</strong> <span id="outNotesText"></span>
       </div>
 
@@ -376,6 +383,15 @@ const SCOPES = {
       { title: "Surface Prep, Lath & Scratch Coat", detail: "Clean substrate, weather barrier, wire lath & mortar scratch coat", matPerFt: 2.2, labPerFt: 4.9 },
       { title: "Exterior Stone / Porcelain Setting", detail: "Exterior-rated polymer thinset, drainage plane & precision cuts", matPerFt: 2.5, labPerFt: 9.8 },
       { title: "Mortar Jointing & Penetrating Sealer", detail: "Point joints, brush finish & breathable exterior stone sealer", matPerFt: 0.9, labPerFt: 2.4 }
+    ]
+  },
+  custom: {
+    label: "CUSTOM TILE / STONE PROJECT",
+    defaultSqFt: 100,
+    items: [
+      { title: "Surface Preparation & Substrate Layout", detail: "Site protection, surface prep, waterproofing/membrane as required & laser layout", matPerFt: 2.5, labPerFt: 6.5 },
+      { title: "Custom Tile / Stone Installation", detail: "Precision cutting, polymer-modified thinset setting & lippage control", matPerFt: 3.5, labPerFt: 14.0 },
+      { title: "Grouting, Sealing & Final Cleanup", detail: "Color-matched grout, perimeter silicone caulking & jobsite cleanup", matPerFt: 1.0, labPerFt: 3.5 }
     ]
   }
 };
