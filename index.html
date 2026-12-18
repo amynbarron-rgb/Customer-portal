@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FJ Tile &amp; Stone — Instant Walkthrough-to-Proposal Demo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root {
+    --bg: #0b1117;
+    --card: #131c26;
+    --card2: #1a2634;
+    --border: #273649;
+    --accent: #f59e0b;
+    --accent2: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-bottom: 60px;
+    line-height: 1.48;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 10px; }
+  .hdr-logo { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+  .brand { font-size: 16.5px; font-weight: 900; letter-spacing: 0.3px; }
+  .brand span { color: var(--accent); }
+  .demo-badge {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .pitch-card {
+    background: linear-gradient(145deg, #111b27, #172434);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 16px;
+    padding: 18px 16px;
+  }
+  .pitch-eyebrow {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .pitch-card h1 { font-size: 19.5px; font-weight: 900; line-height: 1.25; margin-bottom: 8px; }
+  .pitch-lead { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; }
+  .benefit-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .benefit-item {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+  }
+  .benefit-item strong { color: #ffffff; }
+  .sample-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--accent2);
+    margin-bottom: 7px;
+  }
+  .sample-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+  .sample-pill {
+    background: var(--accent);
+    color: #0b1117;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .sample-pill.alt {
+    background: var(--card2);
+    color: #f8fafc;
+    border: 1px solid var(--border);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .sec-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 11px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 82px; resize: vertical; }
+  .photo-drop {
+    border: 1.5px dashed var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.5);
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .photo-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .photo-thumbs img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0b1117;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+  }
+  #proposalSection { display: none; }
+  .proposal-paper {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .prop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .prop-co { font-size: 18px; font-weight: 900; color: #0f172a; }
+  .prop-meta { font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .prop-tag {
+    background: #0f172a;
+    color: #f59e0b;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .prop-client-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .scope-item {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .scope-item:last-child { border-bottom: none; }
+  .scope-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+  .scope-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+  .scope-price { font-size: 14px; font-weight: 900; color: #0f172a; white-space: nowrap; }
+  .prop-totals {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+  .pt-row { display: flex; justify-content: space-between; font-size: 13px; color: #334155; margin-bottom: 4px; }
+  .pt-grand {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    border-top: 1.5px solid #cbd5e1;
+    padding-top: 8px;
+    margin-top: 6px;
+  }
+  .prop-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .p-btn {
+    border-radius: 10px;
+    padding: 11px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .p-btn.dark { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .cta-footer {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .cta-footer strong { color: #ffffff; display: block; font-size: 14px; margin-bottom: 4px; }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    header, #formSection, .prop-actions, .cta-footer { display: none !important; }
+    #proposalSection { display: block !important; }
+    .proposal-paper { box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <img class="hdr-logo" src="http://wsimg.com" alt="FJ Tile & Stone">
+    <div class="brand">FJ TILE <span>&amp; STONE</span></div>
+  </div>
+  <div class="demo-badge">QuickQuote Demo</div>
+</header>
+
+<div class="wrap">
+  <div id="formSection">
+    <div class="pitch-card">
+      <div class="pitch-eyebrow">Built For Tile &amp; Stone Pros</div>
+      <h1>Turn a 2-Minute Walkthrough Into a Client-Ready Tile Proposal</h1>
+      <p class="pitch-lead">
+        Instead of spending nights writing up square footage, waterproofing, thinset, and grout breakdowns after a walkthrough, generate a clean itemized estimate right on your phone before you leave the driveway.
+      </p>
+      <div class="benefit-list">
+        <div class="benefit-item">⚡ <strong>Quote On-Site in 60 Seconds:</strong> Select the tile scope, enter sq ft &amp; walkthrough notes, snap photos, and generate a branded proposal instantly.</div>
+        <div class="benefit-item">🏆 <strong>Win More Jobs by Sending First:</strong> Homeowners book the tile contractor who delivers a clear, professional quote first.</div>
+        <div class="benefit-item">🛠️ <strong>Your Rates, Your Rules:</strong> Ready to customize with your exact per-sq-ft labor rates, material markups, and CSLB license info.</div>
+      </div>
+      <div class="sample-label">👇 Tap a 1-Click Tile Example to Test It:</div>
+      <div class="sample-bar">
+        <button class="sample-pill" type="button" onclick="loadSample('shower')">🚿 Walk-In Shower</button>
+        <button class="sample-pill alt" type="button" onclick="loadSample('floor')">🏛️ Porcelain Floor</button>
+        <button class="sample-pill alt" type="button" onclick="loadSample('backsplash')">🧱 Kitchen Backsplash</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="sec-title"><span>1. Tile &amp; Stone Walkthrough Details</span></div>
+      <div class="grid-2">
+        <div>
+          <label>Tile Project Type</label>
+          <select id="trade">
+            <option value="shower">Custom Walk-In Shower &amp; Waterproofing</option>
+            <option value="floor">Large-Format Porcelain / Stone Floor</option>
+            <option value="backsplash">Kitchen Backsplash &amp; Accent Wall</option>
+            <option value="heated">Heated Floor System + Tile Install</option>
+            <option value="patio">Exterior Patio / Fireplace Stone Veneer</option>
+          </select>
+        </div>
+        <div>
+          <label>Square Footage / Dimensions</label>
+          <input id="sizeInput" type="text" placeholder="e.g. 110 sq ft shower + niche">
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Walkthrough Notes (Substrate, Demo, Tile Pattern, Trim)</label>
+        <textarea id="notesInput" placeholder="e.g. Demo existing fiberglass insert, install Schluter Kerdi waterproofing, 12x24 porcelain stacked vertical, recessed niche, brushed brass Schluter edge..."></textarea>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Optional Jobsite Photos (Included on Proposal)</label>
+        <div class="photo-drop" onclick="document.getElementById('photoInput').click()">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📷 Tap to Add Site Photos</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Attach walkthrough photos directly to the client quote</div>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden onchange="handlePhotos(this.files)">
+        </div>
+        <div id="photoThumbs" class="photo-thumbs"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div class="sec-title"><span>2. Client &amp; Company Info</span></div>
+      <div class="grid-2">
+        <div>
+          <label>Client Name</label>
+          <input id="clientName" type="text" placeholder="e.g. Sarah Jenkins">
+        </div>
+        <div>
+          <label>Project Address</label>
+          <input id="clientAddr" type="text" placeholder="e.g. 412 Oak Ridge Ct, San Jose, CA">
+        </div>
+        <div>
+          <label>Company Name</label>
+          <input id="bizName" type="text" value="FJ Tile & Stone">
+        </div>
+        <div>
+          <label>Estimated Timeline</label>
+          <input id="timeline" type="text" value="4–6 Business Days">
+        </div>
+      </div>
+
+      <button class="btn-submit" type="button" onclick="buildProposal()">✨ GENERATE CLIENT PROPOSAL</button>
+    </div>
+  </div>
+
+  <div id="proposalSection">
+    <div class="proposal-paper">
+      <div class="prop-head">
+        <div>
+          <div class="prop-co" id="outBiz">FJ Tile &amp; Stone</div>
+          <div class="prop-meta" id="outMeta">Francisco@Fjt-sj.com • Proposal #FJ-1042</div>
+        </div>
+        <div class="prop-tag" id="outTradeTag">TILE PROPOSAL</div>
+      </div>
+
+      <div class="prop-client-box">
+        <div><strong>Prepared For:</strong> <span id="outClient">Valued Client</span></div>
+        <div id="outAddrRow" style="margin-top:3px;"><strong>Project Site:</strong> <span id="outAddr"></span></div>
+        <div style="margin-top:3px;"><strong>Estimated Timeline:</strong> <span id="outTime">4–6 Business Days</span></div>
+      </div>
+
+      <div style="font-size:12px;font-weight:900;letter-spacing:0.8px;text-transform:uppercase;color:#475569;margin-bottom:4px;">
+        Itemized Scope of Work
+      </div>
+      <div id="outScopeList"></div>
+
+      <div id="outNotesBox" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#78350f;">
+        <strong>Walkthrough Notes:</strong> <span id="outNotesText"></span>
+      </div>
+
+      <div id="outPhotosWrap" style="display:none;margin-top:14px;">
+        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:6px;">SITE REFERENCE PHOTOS</div>
+        <div id="outPhotos" class="photo-thumbs"></div>
+      </div>
+
+      <div class="prop-totals">
+        <div class="pt-row"><span>Setting Materials &amp; Supplies:</span><span id="outMat">$0.00</span></div>
+        <div class="pt-row"><span>Skilled Tile &amp; Stone Labor:</span><span id="outLab">$0.00</span></div>
+        <div class="pt-row"><span>Estimated Material Tax (9.375%):</span><span id="outTax">$0.00</span></div>
+        <div class="pt-grand"><span>TOTAL ESTIMATE:</span><span id="outTotal">$0.00</span></div>
+        <div class="pt-row" style="margin-top:6px;font-weight:800;color:#0f172a;">
+          <span>30% Deposit to Schedule Start:</span><span id="outDeposit">$0.00</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:#64748b;margin-top:12px;line-height:1.45;">
+        <strong>Terms:</strong> Estimate valid for 14 days. Client supplies finish tile unless noted otherwise. Includes substrate prep, waterproofing, polymer-modified thinset, grout, and jobsite cleanup.
+      </div>
+
+      <div class="prop-actions">
+        <button class="p-btn" type="button" onclick="backToEdit()">← Edit Inputs</button>
+        <button class="p-btn" type="button" onclick="copyTextProposal()">📋 Copy Quote</button>
+        <button class="p-btn dark" type="button" onclick="window.print()">🖨️ Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-footer">
+    <strong>Built Specifically for FJ Tile &amp; Stone</strong>
+    Ready to customize with your exact per-sq-ft rates, CSLB license #, and custom tile packages—no complicated software to learn.
+  </div>
+</div>
+
+<script>
+const SCOPES = {
+  shower: {
+    label: "CUSTOM SHOWER TILE",
+    items: [
+      { title: "Site Protection & Existing Shower Demo", detail: "Floor runners, dust barrier, tear-out old surround/pan & haul debris", mat: 160, lab: 850 },
+      { title: "Waterproofing & Pre-Sloped Pan System", detail: "Cement backer board, Schluter Kerdi / RedGard membrane & flood test", mat: 640, lab: 1250 },
+      { title: "Shower Wall, Niche & Pan Tile Installation", detail: "Large-format wall tile, mosaic pan floor, recessed niche & Schluter trim", mat: 520, lab: 2150 },
+      { title: "High-Performance Grout & Silicone Sealing", detail: "Stain-resistant grout, color-matched 100% silicone corners & cleanup", mat: 140, lab: 450 }
+    ]
+  },
+  floor: {
+    label: "PORCELAIN / STONE FLOOR",
+    items: [
+      { title: "Subfloor Prep & Uncoupling Membrane", detail: "Grind/level high spots, install Schluter Ditra / crack-isolation membrane", mat: 580, lab: 950 },
+      { title: "Large-Format Tile Layout & Thinset Install", detail: "Laser layout, back-buttering with LFT mortar & lippage leveling clips", mat: 460, lab: 1850 },
+      { title: "Grouting, Transition Strips & Cleanup", detail: "Grout application, metal/stone transitions & final sponge polish", mat: 130, lab: 420 }
+    ]
+  },
+  backsplash: {
+    label: "KITCHEN BACKSPLASH",
+    items: [
+      { title: "Countertop Protection & Wall Prep", detail: "Mask countertops/appliances, prime drywall & laser level datum line", mat: 85, lab: 280 },
+      { title: "Backsplash Tile & Edge Trim Install", detail: "Precision outlet cuts, hood feature layout & Schluter Jolly edge trim", mat: 210, lab: 890 },
+      { title: "Unsanded/Sanded Grout & Caulk Finish", detail: "Grout installation, silicone countertop joint & full cleanup", mat: 75, lab: 260 }
+    ]
+  },
+  heated: {
+    label: "HEATED FLOOR + TILE",
+    items: [
+      { title: "Ditra-Heat Membrane & Heating Cable", detail: "Install uncoupling mat, run electric heating cable & ohm resistance test", mat: 890, lab: 950 },
+      { title: "Porcelain Floor Tile Installation", detail: "Modified thinset setting, leveling system & precision perimeter cuts", mat: 420, lab: 1650 },
+      { title: "Grouting, Sealing & Final Cleanup", detail: "Polymer grout, perimeter expansion caulk & clean handoff", mat: 120, lab: 380 }
+    ]
+  },
+  patio: {
+    label: "EXTERIOR / STONE VENEER",
+    items: [
+      { title: "Surface Prep, Lath & Scratch Coat", detail: "Clean substrate, install weather barrier, wire lath & mortar scratch coat", mat: 440, lab: 980 },
+      { title: "Exterior Stone / Porcelain Setting", detail: "Exterior-rated polymer thinset, drainage plane & precision stone cuts", mat: 510, lab: 1950 },
+      { title: "Mortar Jointing & Penetrating Sealer", detail: "Point joints, brush finish & apply breathable exterior stone sealer", mat: 180, lab: 480 }
+    ]
+  }
+};
+
+let uploadedPhotos = [];
+
+function money(n) {
+  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function loadSample(type) {
+  if (type === "shower") {
+    document.getElementById("trade").value = "shower";
+    document.getElementById("sizeInput").value = "115 sq ft Master Walk-In Shower";
+    document.getElementById("notesInput").value = "Demo old fiberglass shower, install Schluter Kerdi waterproofing, 12x24 porcelain stacked vertical, 2x2 mosaic floor pan, 14x24 recessed niche, and matte black Schluter trim.";
+    document.getElementById("clientName").value = "Marcus & Elena Vance";
+    document.getElementById("clientAddr").value = "1420 Willow Glen Way, San Jose, CA";
+    document.getElementById("timeline").value = "5–7 Business Days";
+  } else if (type === "floor") {
+    document.getElementById("trade").value = "floor";
+    document.getElementById("sizeInput").value = "420 sq ft Kitchen & Hallway Floor";
+    document.getElementById("notesInput").value = "Install Schluter Ditra uncoupling membrane over subfloor, set 24x48 rectified porcelain tile in 1/3 offset pattern with 1/16 grout joints.";
+    document.getElementById("clientName").value = "David Chen";
+    document.getElementById("clientAddr").value = "890 Almaden Expy, San Jose, CA";
+    document.getElementById("timeline").value = "4–5 Business Days";
+  } else if (type === "backsplash") {
+    document.getElementById("trade").value = "backsplash";
+    document.getElementById("sizeInput").value = "45 sq ft Full-Height Kitchen Backsplash";
+    document.getElementById("notesInput").value = "Install 3x12 handmade ceramic subway tile in herringbone pattern up to ceiling behind range hood with brushed brass Schluter edge trim.";
+    document.getElementById("clientName").value = "Rachel Foster";
+    document.getElementById("clientAddr").value = "245 Blossom Hill Rd, San Jose, CA";
+    document.getElementById("timeline").value = "2 Business Days";
+  }
+  buildProposal();
+}
+
+function handlePhotos(files) {
+  uploadedPhotos = [];
+  const thumbs = document.getElementById("photoThumbs");
+  thumbs.innerHTML = "";
+  Array.from(files).slice(0, 4).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploadedPhotos.push(e.target.result);
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      thumbs.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function buildProposal() {
+  const tradeKey = document.getElementById("trade").value;
+  const preset = SCOPES[tradeKey] || SCOPES.shower;
+  const size = document.getElementById("sizeInput").value.trim();
+  const notes = document.getElementById("notesInput").value.trim();
+  const client = document.getElementById("clientName").value.trim() || "Prospective Client";
+  const addr = document.getElementById("clientAddr").value.trim();
+  const biz = document.getElementById("bizName").value.trim() || "FJ Tile & Stone";
+  const time = document.getElementById("timeline").value.trim() || "4–6 Business Days";
+
+  const quoteNum = "FJ-" + String(Date.now()).slice(-4);
+  const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+  document.getElementById("outBiz").textContent = biz;
+  document.getElementById("outMeta").textContent = `Francisco@Fjt-sj.com • Proposal #${quoteNum} • ${today}`;
+  document.getElementById("outTradeTag").textContent = preset.label + (size ? " • " + size.toUpperCase() : "");
+  document.getElementById("outClient").textContent = client;
+  document.getElementById("outTime").textContent = time;
+
+  if (addr) {
+    document.getElementById("outAddrRow").style.display = "block";
+    document.getElementById("outAddr").textContent = addr;
+  } else {
+    document.getElementById("outAddrRow").style.display = "none";
+  }
+
+  let totalMat = 0, totalLab = 0;
+  const list = document.getElementById("outScopeList");
+  list.innerHTML = "";
+
+  preset.items.forEach(item => {
+    const lineTot = item.mat + item.lab;
+    totalMat += item.mat;
+    totalLab += item.lab;
+
+    const div = document.createElement("div");
+    div.className = "scope-item";
+    div.innerHTML = `
+      <div>
+        <div class="scope-title">${item.title}</div>
+        <div class="scope-sub">${item.detail}</div>
+      </div>
+      <div class="scope-price">${money(lineTot)}</div>
+    `;
+    list.appendChild(div);
+  });
+
+  if (notes) {
+    document.getElementById("outNotesBox").style.display = "block";
+    document.getElementById("outNotesText").textContent = notes;
+  } else {
+    document.getElementById("outNotesBox").style.display = "none";
+  }
+
+  const outPhotosWrap = document.getElementById("outPhotosWrap");
+  const outPhotos = document.getElementById("outPhotos");
+  outPhotos.innerHTML = "";
+  if (uploadedPhotos.length) {
+    outPhotosWrap.style.display = "block";
+    uploadedPhotos.forEach(src => {
+      const img = document.createElement("img");
+      img.src = src;
+      outPhotos.appendChild(img);
+    });
+  } else {
+    outPhotosWrap.style.display = "none";
+  }
+
+  const tax = totalMat * 0.09375;
+  const grand = totalMat + totalLab + tax;
+  const deposit = grand * 0.30;
+
+  document.getElementById("outMat").textContent = money(totalMat);
+  document.getElementById("outLab").textContent = money(totalLab);
+  document.getElementById("outTax").textContent = money(tax);
+  document.getElementById("outTotal").textContent = money(grand);
+  document.getElementById("outDeposit").textContent = money(deposit);
+
+  document.getElementById("formSection").style.display = "none";
+  document.getElementById("proposalSection").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backToEdit() {
+  document.getElementById("proposalSection").style.display = "none";
+  document.getElementById("formSection").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function copyTextProposal() {
+  const biz = document.getElementById("outBiz").textContent;
+  const client = document.getElementById("outClient").textContent;
+  const total = document.getElementById("outTotal").textContent;
+  const dep = document.getElementById("outDeposit").textContent;
+  const items = Array.from(document.querySelectorAll(".scope-item")).map((el, i) => {
+    const t = el.querySelector(".scope-title").textContent;
+    const p = el.querySelector(".scope-price").textContent;
+    return `${i + 1}. ${t} — ${p}`;
+  }).join("\n");
+
+  const txt = `${biz} — TILE & STONE PROPOSAL\nPrepared For: ${client}\n\nSCOPE OF WORK:\n${items}\n\nTOTAL ESTIMATE: ${total}\n30% Deposit to Schedule: ${dep}`;
+  navigator.clipboard.writeText(txt).then(() => alert("Proposal copied! Ready to paste into Text or Email."));
+}
+</script>
+</body>
+</html>
