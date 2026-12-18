@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FJ Tile &amp; Stone — Instant Walkthrough-to-Proposal Demo</title>
+<title>FJ Tile &amp; Stone — Instant Project Estimate</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
@@ -13,7 +13,6 @@
     --card2: #1a2634;
     --border: #273649;
     --accent: #f59e0b;
-    --accent2: #38bdf8;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -28,7 +27,7 @@
   header {
     background: linear-gradient(135deg, #0f172a, #1e293b);
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 13px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -40,68 +39,17 @@
   .hdr-logo { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
   .brand { font-size: 16.5px; font-weight: 900; letter-spacing: 0.3px; }
   .brand span { color: var(--accent); }
-  .demo-badge {
-    background: rgba(245, 158, 11, 0.16);
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    color: #fcd34d;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: 999px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-  .pitch-card {
+  .hdr-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .hero-simple {
     background: linear-gradient(145deg, #111b27, #172434);
-    border: 1px solid rgba(245, 158, 11, 0.4);
+    border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 18px 16px;
+    padding: 16px;
+    text-align: center;
   }
-  .pitch-eyebrow {
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .pitch-card h1 { font-size: 19.5px; font-weight: 900; line-height: 1.25; margin-bottom: 8px; }
-  .pitch-lead { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; }
-  .benefit-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-  .benefit-item {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12.5px;
-    color: #e2e8f0;
-  }
-  .benefit-item strong { color: #ffffff; }
-  .sample-label {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: var(--accent2);
-    margin-bottom: 7px;
-  }
-  .sample-bar { display: flex; flex-wrap: wrap; gap: 7px; }
-  .sample-pill {
-    background: var(--accent);
-    color: #0b1117;
-    border: none;
-    border-radius: 999px;
-    padding: 8px 13px;
-    font-size: 12px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-  .sample-pill.alt {
-    background: var(--card2);
-    color: #f8fafc;
-    border: 1px solid var(--border);
-  }
+  .hero-simple h1 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+  .hero-simple p { font-size: 13px; color: var(--muted); }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -130,7 +78,7 @@
     outline: none;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-  textarea { min-height: 82px; resize: vertical; }
+  textarea { min-height: 80px; resize: vertical; }
   .photo-drop {
     border: 1.5px dashed var(--border);
     border-radius: 12px;
@@ -239,19 +187,9 @@
     color: #0f172a;
   }
   .p-btn.dark { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-  .cta-footer {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    text-align: center;
-    font-size: 12.5px;
-    color: #cbd5e1;
-  }
-  .cta-footer strong { color: #ffffff; display: block; font-size: 14px; margin-bottom: 4px; }
   @media print {
     body { background: #ffffff; padding: 0; }
-    header, #formSection, .prop-actions, .cta-footer { display: none !important; }
+    header, #formSection, .prop-actions { display: none !important; }
     #proposalSection { display: block !important; }
     .proposal-paper { box-shadow: none; padding: 0; }
   }
@@ -261,89 +199,80 @@
 
 <header>
   <div class="hdr-left">
-    <img class="hdr-logo" src="http://wsimg.com" alt="FJ Tile & Stone">
+    <img class="hdr-logo" src="https://wsimg.com" alt="FJ Tile & Stone">
     <div class="brand">FJ TILE <span>&amp; STONE</span></div>
   </div>
-  <div class="demo-badge">QuickQuote Demo</div>
+  <div class="hdr-sub">San Jose, CA</div>
 </header>
 
 <div class="wrap">
   <div id="formSection">
-    <div class="pitch-card">
-      <div class="pitch-eyebrow">Built For Tile &amp; Stone Pros</div>
-      <h1>Turn a 2-Minute Walkthrough Into a Client-Ready Tile Proposal</h1>
-      <p class="pitch-lead">
-        Instead of spending nights writing up square footage, waterproofing, thinset, and grout breakdowns after a walkthrough, generate a clean itemized estimate right on your phone before you leave the driveway.
-      </p>
-      <div class="benefit-list">
-        <div class="benefit-item">⚡ <strong>Quote On-Site in 60 Seconds:</strong> Select the tile scope, enter sq ft &amp; walkthrough notes, snap photos, and generate a branded proposal instantly.</div>
-        <div class="benefit-item">🏆 <strong>Win More Jobs by Sending First:</strong> Homeowners book the tile contractor who delivers a clear, professional quote first.</div>
-        <div class="benefit-item">🛠️ <strong>Your Rates, Your Rules:</strong> Ready to customize with your exact per-sq-ft labor rates, material markups, and CSLB license info.</div>
-      </div>
-      <div class="sample-label">👇 Tap a 1-Click Tile Example to Test It:</div>
-      <div class="sample-bar">
-        <button class="sample-pill" type="button" onclick="loadSample('shower')">🚿 Walk-In Shower</button>
-        <button class="sample-pill alt" type="button" onclick="loadSample('floor')">🏛️ Porcelain Floor</button>
-        <button class="sample-pill alt" type="button" onclick="loadSample('backsplash')">🧱 Kitchen Backsplash</button>
-      </div>
+    <div class="hero-simple">
+      <h1>Get an Instant Tile &amp; Stone Estimate</h1>
+      <p>Tell us about your project below to view an itemized quote right away.</p>
     </div>
 
     <div class="card" style="margin-top:12px;">
-      <div class="sec-title"><span>1. Tile &amp; Stone Walkthrough Details</span></div>
+      <div class="sec-title"><span>1. Project Details</span></div>
       <div class="grid-2">
         <div>
-          <label>Tile Project Type</label>
+          <label>Project Type</label>
           <select id="trade">
-            <option value="shower">Custom Walk-In Shower &amp; Waterproofing</option>
-            <option value="floor">Large-Format Porcelain / Stone Floor</option>
-            <option value="backsplash">Kitchen Backsplash &amp; Accent Wall</option>
-            <option value="heated">Heated Floor System + Tile Install</option>
-            <option value="patio">Exterior Patio / Fireplace Stone Veneer</option>
+            <option value="shower">Custom Walk-In Shower</option>
+            <option value="floor">Porcelain / Stone Flooring</option>
+            <option value="backsplash">Kitchen Backsplash</option>
+            <option value="heated">Heated Floor + Tile Installation</option>
+            <option value="patio">Exterior Patio / Fireplace Stone</option>
           </select>
         </div>
         <div>
-          <label>Square Footage / Dimensions</label>
-          <input id="sizeInput" type="text" placeholder="e.g. 110 sq ft shower + niche">
+          <label>Approximate Size (Sq Ft)</label>
+          <input id="sizeInput" type="number" min="1" placeholder="e.g. 120">
         </div>
       </div>
 
       <div style="margin-top:10px;">
-        <label>Walkthrough Notes (Substrate, Demo, Tile Pattern, Trim)</label>
-        <textarea id="notesInput" placeholder="e.g. Demo existing fiberglass insert, install Schluter Kerdi waterproofing, 12x24 porcelain stacked vertical, recessed niche, brushed brass Schluter edge..."></textarea>
+        <label>Project Notes (Tile style, demo needed, special requests)</label>
+        <textarea id="notesInput" placeholder="Tell us about your space, existing tile/tub removal, niches, or tile size..."></textarea>
       </div>
 
       <div style="margin-top:10px;">
-        <label>Optional Jobsite Photos (Included on Proposal)</label>
+        <label>Photos of Your Space (Optional)</label>
         <div class="photo-drop" onclick="document.getElementById('photoInput').click()">
-          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📷 Tap to Add Site Photos</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Attach walkthrough photos directly to the client quote</div>
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📷 Tap to Upload Photos</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Add photos of your bathroom, kitchen, or floor</div>
           <input id="photoInput" type="file" accept="image/*" multiple hidden onchange="handlePhotos(this.files)">
         </div>
         <div id="photoThumbs" class="photo-thumbs"></div>
       </div>
     </div>
     <div class="card" style="margin-top:12px;">
-      <div class="sec-title"><span>2. Client &amp; Company Info</span></div>
+      <div class="sec-title"><span>2. Your Contact Info</span></div>
       <div class="grid-2">
         <div>
-          <label>Client Name</label>
-          <input id="clientName" type="text" placeholder="e.g. Sarah Jenkins">
+          <label>Your Name *</label>
+          <input id="clientName" type="text" placeholder="Full Name">
         </div>
         <div>
-          <label>Project Address</label>
-          <input id="clientAddr" type="text" placeholder="e.g. 412 Oak Ridge Ct, San Jose, CA">
+          <label>Phone or Email *</label>
+          <input id="clientContact" type="text" placeholder="(408) 555-0199 or email">
         </div>
         <div>
-          <label>Company Name</label>
-          <input id="bizName" type="text" value="FJ Tile & Stone">
+          <label>Project Address / City</label>
+          <input id="clientAddr" type="text" placeholder="e.g. San Jose, CA">
         </div>
         <div>
-          <label>Estimated Timeline</label>
-          <input id="timeline" type="text" value="4–6 Business Days">
+          <label>Target Start Timeframe</label>
+          <select id="timeline">
+            <option value="Within 2 Weeks">Within 2 Weeks</option>
+            <option value="2–4 Weeks">2–4 Weeks</option>
+            <option value="1–2 Months">1–2 Months</option>
+            <option value="Just Planning / Budgeting">Just Planning / Budgeting</option>
+          </select>
         </div>
       </div>
 
-      <button class="btn-submit" type="button" onclick="buildProposal()">✨ GENERATE CLIENT PROPOSAL</button>
+      <button class="btn-submit" type="button" onclick="buildProposal()">GET MY INSTANT ESTIMATE</button>
     </div>
   </div>
 
@@ -351,101 +280,102 @@
     <div class="proposal-paper">
       <div class="prop-head">
         <div>
-          <div class="prop-co" id="outBiz">FJ Tile &amp; Stone</div>
-          <div class="prop-meta" id="outMeta">Francisco@Fjt-sj.com • Proposal #FJ-1042</div>
+          <div class="prop-co">FJ Tile &amp; Stone</div>
+          <div class="prop-meta" id="outMeta">Francisco@Fjt-sj.com • Estimate #FJ-1042</div>
         </div>
-        <div class="prop-tag" id="outTradeTag">TILE PROPOSAL</div>
+        <div class="prop-tag" id="outTradeTag">TILE ESTIMATE</div>
       </div>
 
       <div class="prop-client-box">
-        <div><strong>Prepared For:</strong> <span id="outClient">Valued Client</span></div>
-        <div id="outAddrRow" style="margin-top:3px;"><strong>Project Site:</strong> <span id="outAddr"></span></div>
-        <div style="margin-top:3px;"><strong>Estimated Timeline:</strong> <span id="outTime">4–6 Business Days</span></div>
+        <div><strong>Prepared For:</strong> <span id="outClient">Homeowner</span></div>
+        <div id="outContactRow" style="margin-top:3px;"><strong>Contact:</strong> <span id="outContact"></span></div>
+        <div id="outAddrRow" style="margin-top:3px;"><strong>Location:</strong> <span id="outAddr"></span></div>
+        <div style="margin-top:3px;"><strong>Target Timeframe:</strong> <span id="outTime">Within 2 Weeks</span></div>
       </div>
 
       <div style="font-size:12px;font-weight:900;letter-spacing:0.8px;text-transform:uppercase;color:#475569;margin-bottom:4px;">
-        Itemized Scope of Work
+        Estimated Scope Breakdown
       </div>
       <div id="outScopeList"></div>
 
       <div id="outNotesBox" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#78350f;">
-        <strong>Walkthrough Notes:</strong> <span id="outNotesText"></span>
+        <strong>Your Project Notes:</strong> <span id="outNotesText"></span>
       </div>
 
       <div id="outPhotosWrap" style="display:none;margin-top:14px;">
-        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:6px;">SITE REFERENCE PHOTOS</div>
+        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:6px;">ATTACHED SPACE PHOTOS</div>
         <div id="outPhotos" class="photo-thumbs"></div>
       </div>
 
       <div class="prop-totals">
-        <div class="pt-row"><span>Setting Materials &amp; Supplies:</span><span id="outMat">$0.00</span></div>
-        <div class="pt-row"><span>Skilled Tile &amp; Stone Labor:</span><span id="outLab">$0.00</span></div>
+        <div class="pt-row"><span>Setting Materials &amp; Waterproofing:</span><span id="outMat">$0.00</span></div>
+        <div class="pt-row"><span>Skilled Tile &amp; Stone Installation:</span><span id="outLab">$0.00</span></div>
         <div class="pt-row"><span>Estimated Material Tax (9.375%):</span><span id="outTax">$0.00</span></div>
-        <div class="pt-grand"><span>TOTAL ESTIMATE:</span><span id="outTotal">$0.00</span></div>
+        <div class="pt-grand"><span>ESTIMATED TOTAL:</span><span id="outTotal">$0.00</span></div>
         <div class="pt-row" style="margin-top:6px;font-weight:800;color:#0f172a;">
-          <span>30% Deposit to Schedule Start:</span><span id="outDeposit">$0.00</span>
+          <span>30% Deposit to Reserve Schedule:</span><span id="outDeposit">$0.00</span>
         </div>
       </div>
 
       <div style="font-size:11px;color:#64748b;margin-top:12px;line-height:1.45;">
-        <strong>Terms:</strong> Estimate valid for 14 days. Client supplies finish tile unless noted otherwise. Includes substrate prep, waterproofing, polymer-modified thinset, grout, and jobsite cleanup.
+        <strong>Note:</strong> Preliminary estimate valid for 14 days subject to final in-person measurement. Finish tile supplied by client unless specified otherwise. Includes substrate prep, waterproofing, polymer thinset, grout, and cleanup.
       </div>
 
       <div class="prop-actions">
-        <button class="p-btn" type="button" onclick="backToEdit()">← Edit Inputs</button>
+        <button class="p-btn" type="button" onclick="backToEdit()">← Edit Details</button>
         <button class="p-btn" type="button" onclick="copyTextProposal()">📋 Copy Quote</button>
         <button class="p-btn dark" type="button" onclick="window.print()">🖨️ Save PDF</button>
       </div>
     </div>
-  </div>
-
-  <div class="cta-footer">
-    <strong>Built Specifically for FJ Tile &amp; Stone</strong>
-    Ready to customize with your exact per-sq-ft rates, CSLB license #, and custom tile packages—no complicated software to learn.
   </div>
 </div>
 
 <script>
 const SCOPES = {
   shower: {
-    label: "CUSTOM SHOWER TILE",
+    label: "CUSTOM WALK-IN SHOWER",
+    defaultSqFt: 110,
     items: [
-      { title: "Site Protection & Existing Shower Demo", detail: "Floor runners, dust barrier, tear-out old surround/pan & haul debris", mat: 160, lab: 850 },
-      { title: "Waterproofing & Pre-Sloped Pan System", detail: "Cement backer board, Schluter Kerdi / RedGard membrane & flood test", mat: 640, lab: 1250 },
-      { title: "Shower Wall, Niche & Pan Tile Installation", detail: "Large-format wall tile, mosaic pan floor, recessed niche & Schluter trim", mat: 520, lab: 2150 },
-      { title: "High-Performance Grout & Silicone Sealing", detail: "Stain-resistant grout, color-matched 100% silicone corners & cleanup", mat: 140, lab: 450 }
+      { title: "Site Protection & Existing Shower Demo", detail: "Floor protection, dust barrier, tear-out old surround/pan & haul debris", matPerFt: 1.4, labPerFt: 7.5 },
+      { title: "Waterproofing & Pre-Sloped Pan System", detail: "Cement backer board, Schluter Kerdi / RedGard membrane & flood test", matPerFt: 5.8, labPerFt: 11.0 },
+      { title: "Shower Wall, Niche & Pan Tile Installation", detail: "Wall tile setting, mosaic pan floor, recessed niche & Schluter edge trim", matPerFt: 4.5, labPerFt: 19.0 },
+      { title: "High-Performance Grout & Silicone Sealing", detail: "Stain-resistant grout, color-matched 100% silicone corners & cleanup", matPerFt: 1.3, labPerFt: 4.0 }
     ]
   },
   floor: {
-    label: "PORCELAIN / STONE FLOOR",
+    label: "PORCELAIN / STONE FLOORING",
+    defaultSqFt: 300,
     items: [
-      { title: "Subfloor Prep & Uncoupling Membrane", detail: "Grind/level high spots, install Schluter Ditra / crack-isolation membrane", mat: 580, lab: 950 },
-      { title: "Large-Format Tile Layout & Thinset Install", detail: "Laser layout, back-buttering with LFT mortar & lippage leveling clips", mat: 460, lab: 1850 },
-      { title: "Grouting, Transition Strips & Cleanup", detail: "Grout application, metal/stone transitions & final sponge polish", mat: 130, lab: 420 }
+      { title: "Subfloor Prep & Uncoupling Membrane", detail: "Level high/low spots, install Schluter Ditra / crack-isolation membrane", matPerFt: 1.9, labPerFt: 3.2 },
+      { title: "Tile Layout & Modified Thinset Installation", detail: "Laser layout, back-buttering & lippage leveling clip system", matPerFt: 1.5, labPerFt: 6.2 },
+      { title: "Grouting, Transition Strips & Cleanup", detail: "Grout application, metal/stone transitions & final polish", matPerFt: 0.45, labPerFt: 1.4 }
     ]
   },
   backsplash: {
     label: "KITCHEN BACKSPLASH",
+    defaultSqFt: 40,
     items: [
-      { title: "Countertop Protection & Wall Prep", detail: "Mask countertops/appliances, prime drywall & laser level datum line", mat: 85, lab: 280 },
-      { title: "Backsplash Tile & Edge Trim Install", detail: "Precision outlet cuts, hood feature layout & Schluter Jolly edge trim", mat: 210, lab: 890 },
-      { title: "Unsanded/Sanded Grout & Caulk Finish", detail: "Grout installation, silicone countertop joint & full cleanup", mat: 75, lab: 260 }
+      { title: "Countertop Protection & Wall Prep", detail: "Mask countertops/appliances, prime wall & laser datum line", matPerFt: 2.1, labPerFt: 6.5 },
+      { title: "Backsplash Tile & Edge Trim Installation", detail: "Precision outlet cuts, hood feature layout & Schluter Jolly edge trim", matPerFt: 5.2, labPerFt: 21.0 },
+      { title: "Grout & Silicone Countertop Seal", detail: "Grout installation, color-matched silicone joint & full cleanup", matPerFt: 1.8, labPerFt: 6.0 }
     ]
   },
   heated: {
     label: "HEATED FLOOR + TILE",
+    defaultSqFt: 150,
     items: [
-      { title: "Ditra-Heat Membrane & Heating Cable", detail: "Install uncoupling mat, run electric heating cable & ohm resistance test", mat: 890, lab: 950 },
-      { title: "Porcelain Floor Tile Installation", detail: "Modified thinset setting, leveling system & precision perimeter cuts", mat: 420, lab: 1650 },
-      { title: "Grouting, Sealing & Final Cleanup", detail: "Polymer grout, perimeter expansion caulk & clean handoff", mat: 120, lab: 380 }
+      { title: "Ditra-Heat Membrane & Heating Cable", detail: "Install uncoupling mat, run electric heating cable & ohm resistance test", matPerFt: 5.9, labPerFt: 6.3 },
+      { title: "Porcelain Floor Tile Installation", detail: "Modified thinset setting, leveling system & precision perimeter cuts", matPerFt: 2.8, labPerFt: 11.0 },
+      { title: "Grouting, Sealing & Final Cleanup", detail: "Polymer grout, perimeter expansion caulk & clean handoff", matPerFt: 0.8, labPerFt: 2.5 }
     ]
   },
   patio: {
     label: "EXTERIOR / STONE VENEER",
+    defaultSqFt: 200,
     items: [
-      { title: "Surface Prep, Lath & Scratch Coat", detail: "Clean substrate, install weather barrier, wire lath & mortar scratch coat", mat: 440, lab: 980 },
-      { title: "Exterior Stone / Porcelain Setting", detail: "Exterior-rated polymer thinset, drainage plane & precision stone cuts", mat: 510, lab: 1950 },
-      { title: "Mortar Jointing & Penetrating Sealer", detail: "Point joints, brush finish & apply breathable exterior stone sealer", mat: 180, lab: 480 }
+      { title: "Surface Prep, Lath & Scratch Coat", detail: "Clean substrate, weather barrier, wire lath & mortar scratch coat", matPerFt: 2.2, labPerFt: 4.9 },
+      { title: "Exterior Stone / Porcelain Setting", detail: "Exterior-rated polymer thinset, drainage plane & precision cuts", matPerFt: 2.5, labPerFt: 9.8 },
+      { title: "Mortar Jointing & Penetrating Sealer", detail: "Point joints, brush finish & breathable exterior stone sealer", matPerFt: 0.9, labPerFt: 2.4 }
     ]
   }
 };
@@ -454,32 +384,6 @@ let uploadedPhotos = [];
 
 function money(n) {
   return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function loadSample(type) {
-  if (type === "shower") {
-    document.getElementById("trade").value = "shower";
-    document.getElementById("sizeInput").value = "115 sq ft Master Walk-In Shower";
-    document.getElementById("notesInput").value = "Demo old fiberglass shower, install Schluter Kerdi waterproofing, 12x24 porcelain stacked vertical, 2x2 mosaic floor pan, 14x24 recessed niche, and matte black Schluter trim.";
-    document.getElementById("clientName").value = "Marcus & Elena Vance";
-    document.getElementById("clientAddr").value = "1420 Willow Glen Way, San Jose, CA";
-    document.getElementById("timeline").value = "5–7 Business Days";
-  } else if (type === "floor") {
-    document.getElementById("trade").value = "floor";
-    document.getElementById("sizeInput").value = "420 sq ft Kitchen & Hallway Floor";
-    document.getElementById("notesInput").value = "Install Schluter Ditra uncoupling membrane over subfloor, set 24x48 rectified porcelain tile in 1/3 offset pattern with 1/16 grout joints.";
-    document.getElementById("clientName").value = "David Chen";
-    document.getElementById("clientAddr").value = "890 Almaden Expy, San Jose, CA";
-    document.getElementById("timeline").value = "4–5 Business Days";
-  } else if (type === "backsplash") {
-    document.getElementById("trade").value = "backsplash";
-    document.getElementById("sizeInput").value = "45 sq ft Full-Height Kitchen Backsplash";
-    document.getElementById("notesInput").value = "Install 3x12 handmade ceramic subway tile in herringbone pattern up to ceiling behind range hood with brushed brass Schluter edge trim.";
-    document.getElementById("clientName").value = "Rachel Foster";
-    document.getElementById("clientAddr").value = "245 Blossom Hill Rd, San Jose, CA";
-    document.getElementById("timeline").value = "2 Business Days";
-  }
-  buildProposal();
 }
 
 function handlePhotos(files) {
@@ -499,23 +403,31 @@ function handlePhotos(files) {
 }
 
 function buildProposal() {
+  const client = document.getElementById("clientName").value.trim();
+  const contact = document.getElementById("clientContact").value.trim();
+  if (!client || !contact) {
+    alert("Please enter your name and phone or email to view your estimate.");
+    return;
+  }
+
   const tradeKey = document.getElementById("trade").value;
   const preset = SCOPES[tradeKey] || SCOPES.shower;
-  const size = document.getElementById("sizeInput").value.trim();
+  const enteredSqFt = parseFloat(document.getElementById("sizeInput").value);
+  const sqft = enteredSqFt > 0 ? enteredSqFt : preset.defaultSqFt;
   const notes = document.getElementById("notesInput").value.trim();
-  const client = document.getElementById("clientName").value.trim() || "Prospective Client";
   const addr = document.getElementById("clientAddr").value.trim();
-  const biz = document.getElementById("bizName").value.trim() || "FJ Tile & Stone";
-  const time = document.getElementById("timeline").value.trim() || "4–6 Business Days";
+  const time = document.getElementById("timeline").value;
 
   const quoteNum = "FJ-" + String(Date.now()).slice(-4);
   const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-  document.getElementById("outBiz").textContent = biz;
-  document.getElementById("outMeta").textContent = `Francisco@Fjt-sj.com • Proposal #${quoteNum} • ${today}`;
-  document.getElementById("outTradeTag").textContent = preset.label + (size ? " • " + size.toUpperCase() : "");
+  document.getElementById("outMeta").textContent = `Francisco@Fjt-sj.com • Estimate #${quoteNum} • ${today}`;
+  document.getElementById("outTradeTag").textContent = `${preset.label} • ${sqft} SQ FT`;
   document.getElementById("outClient").textContent = client;
   document.getElementById("outTime").textContent = time;
+
+  document.getElementById("outContactRow").style.display = "block";
+  document.getElementById("outContact").textContent = contact;
 
   if (addr) {
     document.getElementById("outAddrRow").style.display = "block";
@@ -529,9 +441,10 @@ function buildProposal() {
   list.innerHTML = "";
 
   preset.items.forEach(item => {
-    const lineTot = item.mat + item.lab;
-    totalMat += item.mat;
-    totalLab += item.lab;
+    const mat = Math.round(item.matPerFt * sqft);
+    const lab = Math.round(item.labPerFt * sqft);
+    totalMat += mat;
+    totalLab += lab;
 
     const div = document.createElement("div");
     div.className = "scope-item";
@@ -540,7 +453,7 @@ function buildProposal() {
         <div class="scope-title">${item.title}</div>
         <div class="scope-sub">${item.detail}</div>
       </div>
-      <div class="scope-price">${money(lineTot)}</div>
+      <div class="scope-price">${money(mat + lab)}</div>
     `;
     list.appendChild(div);
   });
@@ -588,7 +501,6 @@ function backToEdit() {
 }
 
 function copyTextProposal() {
-  const biz = document.getElementById("outBiz").textContent;
   const client = document.getElementById("outClient").textContent;
   const total = document.getElementById("outTotal").textContent;
   const dep = document.getElementById("outDeposit").textContent;
@@ -598,8 +510,8 @@ function copyTextProposal() {
     return `${i + 1}. ${t} — ${p}`;
   }).join("\n");
 
-  const txt = `${biz} — TILE & STONE PROPOSAL\nPrepared For: ${client}\n\nSCOPE OF WORK:\n${items}\n\nTOTAL ESTIMATE: ${total}\n30% Deposit to Schedule: ${dep}`;
-  navigator.clipboard.writeText(txt).then(() => alert("Proposal copied! Ready to paste into Text or Email."));
+  const txt = `FJ Tile & Stone — PROJECT ESTIMATE\nPrepared For: ${client}\n\nSCOPE OF WORK:\n${items}\n\nESTIMATED TOTAL: ${total}\n30% Deposit to Reserve Schedule: ${dep}`;
+  navigator.clipboard.writeText(txt).then(() => alert("Estimate copied! Ready to paste into Text or Email."));
 }
 </script>
 </body>
