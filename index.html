@@ -6,16 +6,20 @@
 <title>FJ Tile &amp; Stone — Instant Project Estimate</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FJ Tile Quote">
+<link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/qpmob9tq/image/upload/v1797618451/IMG_6920.jpg">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/qpmob9tq/image/upload/v1797618451/IMG_6920.jpg">
 <style>
   :root {
     --bg: #0b1117;
     --card: #131c26;
     --card2: #1a2634;
     --border: #273649;
-   --accent: #38bdf8;
+    --accent: #38bdf8;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg);
@@ -528,6 +532,47 @@ function copyTextProposal() {
 
   const txt = `FJ Tile & Stone — PROJECT ESTIMATE\nPrepared For: ${client}\n\nSCOPE OF WORK:\n${items}\n\nESTIMATED TOTAL: ${total}\n30% Deposit to Reserve Schedule: ${dep}`;
   navigator.clipboard.writeText(txt).then(() => alert("Estimate copied! Ready to paste into Text or Email."));
+}
+
+const QUOTE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwlmbS-vqnkuuZQE532TBmseZYE8-6-iitPYqpIvUhQgHauW7_bd8D0Ubz1mIYfFn2CBg/exec";
+
+async function submitFormalQuote(btn) {
+  const client = document.getElementById("outClient").textContent;
+  const contact = document.getElementById("outContact").textContent;
+  const addr = document.getElementById("outAddr").textContent || "Not provided";
+  const time = document.getElementById("outTime").textContent;
+  const tag = document.getElementById("outTradeTag").textContent;
+  const notes = document.getElementById("outNotesText").textContent || "None";
+  const total = document.getElementById("outTotal").textContent;
+  const meta = document.getElementById("outMeta").textContent;
+  const estimateId = (meta.match(/Estimate #(FJ-\d+)/) || [])[1] || "FJ-NEW";
+  const items = Array.from(document.querySelectorAll(".scope-item")).map((el, i) => {
+    return `${i + 1}. ${el.querySelector(".scope-title").textContent} — ${el.querySelector(".scope-price").textContent}`;
+  }).join("\n");
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ Sending Request...";
+  }
+
+  try {
+    await fetch(QUOTE_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ estimateId, client, contact, addr, time, tag, total, notes, items })
+    });
+    if (btn) {
+      btn.textContent = "✅ Request Sent to FJ Tile & Stone!";
+      btn.style.background = "#16a34a";
+      btn.style.borderColor = "#16a34a";
+    }
+  } catch (err) {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "📩 Request Formal Quote";
+    }
+    alert("Could not send automatically. Please try again.");
+  }
 }
 </script>
 </body>
